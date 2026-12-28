@@ -21,6 +21,7 @@ import org.breezyweather.unit.precipitation.Precipitation.Companion.millimeters
 import org.breezyweather.unit.speed.Speed
 import org.breezyweather.unit.speed.Speed.Companion.metersPerSecond
 import org.junit.jupiter.api.Test
+import kotlin.math.sqrt
 
 class HourlyDetailsTest {
 
@@ -50,18 +51,18 @@ class HourlyDetailsTest {
     }
 
     @Test
-    fun precipitationBarValueReturnsMicrometers() {
-        precipitationBarValue(2.0.millimeters) shouldBe 2000f
+    fun precipitationBarValueIsSquareRootOfMicrometers() {
+        precipitationBarValue(2.0.millimeters) shouldBe sqrt(2000f)
     }
 
     @Test
     fun precipitationBarMaxFallsBackToHeavyHourly() {
-        precipitationBarMax(listOf(1.0.millimeters, null)) shouldBe 15000f
+        precipitationBarMax(listOf(1.0.millimeters, null)) shouldBe sqrt(15000f)
     }
 
     @Test
     fun precipitationBarMaxUsesLargestAmount() {
-        precipitationBarMax(listOf(40.0.millimeters, 2.0.millimeters)) shouldBe 40000f
+        precipitationBarMax(listOf(40.0.millimeters, 2.0.millimeters)) shouldBe sqrt(40000f)
     }
 
     @Test

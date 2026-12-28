@@ -305,7 +305,7 @@ object WidgetNotificationIMP : AbstractRemoteViewsPresenter() {
                     ?.formatPercent(context, UnitWidth.NARROW)
                 val amount = hourly?.precipitation?.total
                     ?.takeIf { it.value > 0 }
-                    ?.formatMeasure(context, unitWidth = UnitWidth.NARROW)
+                    ?.formatValue(context)
                 precipitationTexts.add(precipitationLine(chance, amount))
                 windTexts.add(windLabel(hourly?.wind?.speed, hourly?.wind?.gusts) { it.formatValue(context) } ?: "")
             }

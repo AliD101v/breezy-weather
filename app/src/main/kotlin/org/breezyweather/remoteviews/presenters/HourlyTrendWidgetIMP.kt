@@ -259,6 +259,28 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                         null
                     }
                 )
+                val windColor = hourly.wind?.let { wind ->
+                    val speed = wind.speed
+                    val gusts = wind.gusts
+                    val color = if (gusts != null && speed != null && gusts > speed) {
+                        wind.getGustsColor(context)
+                    } else {
+                        wind.getColor(context)
+                    }
+                    // Darker than in the app, so that it is not glaring on the always-on display
+                    ColorUtils.blendARGB(color, Color.BLACK, 0.2f)
+                }
+                windColor?.let {
+                    widgetItemView.trendItemView.setSecondaryHistogramTextColor(
+                        if (ColorUtils.calculateContrast(Color.BLACK, it) >=
+                            ColorUtils.calculateContrast(Color.WHITE, it)
+                        ) {
+                            Color.BLACK
+                        } else {
+                            Color.WHITE
+                        }
+                    )
+                }
                 widgetItemView.trendItemView.setLineColors(
                     colors[1],
                     if (showPrecipitation) {
@@ -271,15 +293,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                     } else {
                         ColorUtils.setAlphaComponent(Color.WHITE, (255 * 0.1).toInt())
                     },
-                    hourly.wind?.let { wind ->
-                        val speed = wind.speed
-                        val gusts = wind.gusts
-                        if (gusts != null && speed != null && gusts > speed) {
-                            wind.getGustsColor(context)
-                        } else {
-                            wind.getColor(context)
-                        }
-                    }
+                    windColor
                 )
                 widgetItemView.trendItemView.setShadowColors(colors[1], colors[2], lightTheme)
                 widgetItemView.trendItemView.setTextColors(
@@ -294,15 +308,12 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                         ),
                         (255 * 0.6).toInt()
                     ),
-                    ColorUtils.setAlphaComponent(
-                        ContextCompat.getColor(
-                            context,
-                            if (lightTheme) R.color.colorTextDark2nd else R.color.colorTextLight2nd
-                        ),
-                        (255 * 0.6).toInt()
+                    ContextCompat.getColor(
+                        context,
+                        if (lightTheme) R.color.colorTextDark else R.color.colorTextLight
                     )
                 )
-                widgetItemView.trendItemView.setHistogramAlpha(if (lightTheme) 1f else 0.5f)
+                widgetItemView.trendItemView.setHistogramAlpha(1f)
                 widgetItemView.setBottomIconDrawable(null)
                 widgetItemView.setColor(lightTheme)
             }

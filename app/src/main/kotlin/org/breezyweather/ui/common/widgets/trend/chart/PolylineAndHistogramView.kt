@@ -424,6 +424,7 @@ class PolylineAndHistogramView @JvmOverloads constructor(
     private fun drawHistogramText(canvas: Canvas) {
         mPaint.apply {
             shader = null
+            style = Paint.Style.FILL
             color = mHistogramTextColor
             alpha = 255
             textAlign = Paint.Align.CENTER
@@ -543,6 +544,13 @@ class PolylineAndHistogramView @JvmOverloads constructor(
         mLowTextColor = lowTextColor
         mTextShadowColor = Color.argb((255 * 0.2).toInt(), 0, 0, 0)
         mHistogramTextColor = histogramTextColor
+        invalidate()
+    }
+
+    fun setSecondaryHistogramTextColor(
+        @ColorInt textColor: Int,
+    ) {
+        mSecondaryHistogramTextColor = textColor
         invalidate()
     }
 

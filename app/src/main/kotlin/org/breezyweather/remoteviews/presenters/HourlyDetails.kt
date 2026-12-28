@@ -19,6 +19,7 @@ package org.breezyweather.remoteviews.presenters
 import org.breezyweather.unit.precipitation.Precipitation
 import org.breezyweather.unit.precipitation.Precipitation.Companion.millimeters
 import org.breezyweather.unit.speed.Speed
+import kotlin.math.sqrt
 import breezyweather.domain.weather.model.Precipitation as DomainPrecipitation
 
 /**
@@ -34,13 +35,14 @@ internal fun windLabel(speed: Speed?, gusts: Speed?, format: (Speed) -> String):
 }
 
 /**
- * Bar height for a precipitation amount, in micrometers, or null when there is nothing to show.
+ * Bar value for a precipitation amount, or null when there is nothing to show.
+ * Square root scale, so that light rain and snow remain visible.
  */
 internal fun precipitationBarValue(amount: Precipitation?): Float? {
     if (amount == null || amount.value <= 0L) {
         return null
     }
-    return amount.value.toFloat()
+    return sqrt(amount.value.toFloat())
 }
 
 /**
@@ -48,10 +50,12 @@ internal fun precipitationBarValue(amount: Precipitation?): Float? {
  */
 internal fun precipitationBarMax(amounts: List<Precipitation?>): Float {
     val heaviestAmount = amounts.mapNotNull { it?.value }.maxOrNull()?.toDouble() ?: 0.0
-    return maxOf(
-        DomainPrecipitation.PRECIPITATION_HOURLY_HEAVY.millimeters.inMicrometers,
-        heaviestAmount
-    ).toFloat()
+    return sqrt(
+        maxOf(
+            DomainPrecipitation.PRECIPITATION_HOURLY_HEAVY.millimeters.inMicrometers,
+            heaviestAmount
+        ).toFloat()
+    )
 }
 
 /**
