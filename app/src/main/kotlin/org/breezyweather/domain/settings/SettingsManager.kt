@@ -461,6 +461,13 @@ class SettingsManager private constructor(
         }
         get() = config.getBoolean("notification_widget_feelslike", false)
 
+    var isWidgetNotificationAlertIconEnabled: Boolean
+        set(value) {
+            config.edit().putBoolean("notification_widget_alert_icon", value).apply()
+            notifySettingsChanged()
+        }
+        get() = config.getBoolean("notification_widget_alert_icon", true)
+
     var useNumberFormatter: Boolean
         set(value) {
             config.edit().putBoolean("use_number_formatter", value).apply()

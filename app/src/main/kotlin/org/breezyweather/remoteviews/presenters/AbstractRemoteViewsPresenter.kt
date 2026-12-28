@@ -73,6 +73,7 @@ abstract class AbstractRemoteViewsPresenter {
         var hideAlternateCalendar = false
         var alignEnd = false
         var useFeelsLike = false
+        var showAlertIcon = true
     }
 
     class WidgetColor(val context: Context, cardStyle: String, textColor: String, dayTime: Boolean) {
@@ -183,6 +184,10 @@ abstract class AbstractRemoteViewsPresenter {
             widgetConfig.useFeelsLike = configStore.getBoolean(
                 context.getString(R.string.key_use_feels_like),
                 false
+            )
+            widgetConfig.showAlertIcon = configStore.getBoolean(
+                context.getString(R.string.key_show_alert_icon),
+                true
             )
             return widgetConfig
         }

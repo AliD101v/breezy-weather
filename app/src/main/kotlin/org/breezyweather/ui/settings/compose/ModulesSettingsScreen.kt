@@ -360,11 +360,30 @@ fun ModulesSettingsScreen(
                         .isWidgetNotificationUsingFeelsLike,
                     enabled = notificationEnabled &&
                         hasNotificationPermission,
-                    isLast = true,
                     onValueChanged = {
                         SettingsManager
                             .getInstance(context)
                             .isWidgetNotificationUsingFeelsLike = it
+                        updateNotificationIfNecessary(context)
+                    }
+                )
+            }
+            smallSeparatorItem()
+            switchPreferenceItem(R.string.settings_modules_alert_icon_switch) { id ->
+                SwitchPreferenceView(
+                    titleId = id,
+                    summaryOnId = R.string.settings_enabled,
+                    summaryOffId = R.string.settings_disabled,
+                    checked = SettingsManager
+                        .getInstance(context)
+                        .isWidgetNotificationAlertIconEnabled,
+                    enabled = notificationEnabled &&
+                        hasNotificationPermission,
+                    isLast = true,
+                    onValueChanged = {
+                        SettingsManager
+                            .getInstance(context)
+                            .isWidgetNotificationAlertIconEnabled = it
                         updateNotificationIfNecessary(context)
                     }
                 )

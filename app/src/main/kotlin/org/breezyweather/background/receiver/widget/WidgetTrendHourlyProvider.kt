@@ -59,7 +59,7 @@ class WidgetTrendHourlyProvider : AppWidgetProvider() {
                             withDaily = true, // isDaylight
                             withHourly = true,
                             withMinutely = false,
-                            withAlerts = false,
+                            withAlerts = true,
                             withNormals = true // Threshold lines
                         )
                     )

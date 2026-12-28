@@ -854,6 +854,7 @@
     <string name="settings_modules_notification_style_title">Style</string>
     <string name="settings_modules_notification_temp_icon_switch">Temperature as status bar icon</string>
     <string name="settings_modules_notification_feels_like_switch">Use feels like temperature</string>
+    <string name="settings_modules_alert_icon_switch">Show alert warning icon</string>
     <string name="settings_modules_broadcast_title">Data sharing</string>
     <!-- %s is for example Gadgetbridge, as in "Send data of type Gadgetbridge" -->
     <string name="settings_modules_broadcast_send_data_title">Send %s data</string>

@@ -333,6 +333,31 @@
                 </RelativeLayout>
 
                 <RelativeLayout
+                    android:id="@+id/activity_widget_config_showAlertIconContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/activity_widget_config_showAlertIconTitle"
+                        android:layout_centerVertical="true"
+                        android:layout_margin="@dimen/normal_margin"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@+id/activity_widget_config_showAlertIconSwitch"
+                        android:text="@string/settings_modules_alert_icon_switch"
+                        style="@style/content_text" />
+
+                    <Switch
+                        android:id="@+id/activity_widget_config_showAlertIconSwitch"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/normal_margin"
+                        style="@style/my_switch"
+                        tools:ignore="RtlHardcoded,UseSwitchCompatOrMaterialXml" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" >
 

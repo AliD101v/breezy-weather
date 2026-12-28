@@ -36,6 +36,8 @@ import org.breezyweather.domain.weather.model.getName
 import org.breezyweather.domain.weather.model.getStrength
 import org.breezyweather.remoteviews.Notifications
 import org.breezyweather.remoteviews.presenters.AbstractRemoteViewsPresenter
+import org.breezyweather.remoteviews.presenters.toAlertIconLevel
+import org.breezyweather.remoteviews.presenters.withAlertBadge
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.ResourcesProviderFactory
 import java.util.Date
@@ -97,15 +99,25 @@ object NativeWidgetNotificationIMP : AbstractRemoteViewsPresenter() {
                     ResourceHelper.getDefaultMinimalXmlIconId(current.weatherCode, daytime)
                 )
             }
+            val alertIconLevel = if (settings.isWidgetNotificationAlertIconEnabled) {
+                location.weather?.currentAlertList?.toAlertIconLevel()
+            } else {
+                null
+            }
             current.weatherCode?.let { weatherCode ->
+                val largeIcon = ResourceHelper.getWidgetNotificationIcon(
+                    provider,
+                    weatherCode,
+                    daytime,
+                    minimal = false,
+                    darkText = false
+                ).toBitmap()
                 setLargeIcon(
-                    ResourceHelper.getWidgetNotificationIcon(
-                        provider,
-                        weatherCode,
-                        daytime,
-                        minimal = false,
-                        darkText = false
-                    ).toBitmap()
+                    if (alertIconLevel != null) {
+                        largeIcon.withAlertBadge(context, alertIconLevel)
+                    } else {
+                        largeIcon
+                    }
                 )
             }
             setSubText(subtitle.toString())

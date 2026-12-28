@@ -92,6 +92,7 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
     protected var mHideAlternateCalendarContainer: RelativeLayout? = null
     protected var mAlignEndContainer: RelativeLayout? = null
     protected var mUseFeelsLikeContainer: RelativeLayout? = null
+    protected var mShowAlertIconContainer: RelativeLayout? = null
     private var mBottomSheetBehavior: BottomSheetBehavior<*>? = null
     private var mBottomSheetScrollView: NestedScrollView? = null
     private var mSubtitleInputLayout: TextInputLayout? = null
@@ -119,6 +120,7 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
     protected var hideAlternateCalendar = false
     protected var alignEnd = false
     protected var useFeelsLike = false
+    protected var showAlertIcon = true
     private var mLastBackPressedTime: Long = -1
 
     // Workaround to properly resize layout and keep text input field visible when IME is open
@@ -282,6 +284,7 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
         hideAlternateCalendar = false
         alignEnd = false
         useFeelsLike = false
+        showAlertIcon = true
     }
 
     private fun readConfig() {
@@ -300,6 +303,7 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
         )
         alignEnd = config.getBoolean(getString(R.string.key_align_end), alignEnd)
         useFeelsLike = config.getBoolean(getString(R.string.key_use_feels_like), useFeelsLike)
+        showAlertIcon = config.getBoolean(getString(R.string.key_show_alert_icon), showAlertIcon)
     }
 
     @SuppressLint("UseSwitchCompatOrMaterialCode")
@@ -459,6 +463,15 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
             isChecked = useFeelsLike
         }
 
+        mShowAlertIconContainer =
+            findViewById<RelativeLayout>(R.id.activity_widget_config_showAlertIconContainer).apply {
+                visibility = View.GONE
+            }
+        findViewById<Switch>(R.id.activity_widget_config_showAlertIconSwitch).apply {
+            setOnCheckedChangeListener(ShowAlertIconSwitchCheckListener())
+            isChecked = showAlertIcon
+        }
+
         val doneButton = findViewById<Button>(R.id.activity_widget_config_doneButton)
         doneButton.setOnClickListener {
             ConfigStore(this, configStoreName!!)
@@ -474,6 +487,7 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
                 .putBoolean(getString(R.string.key_hide_alternate_calendar), hideAlternateCalendar)
                 .putBoolean(getString(R.string.key_align_end), alignEnd)
                 .putBoolean(getString(R.string.key_use_feels_like), useFeelsLike)
+                .putBoolean(getString(R.string.key_show_alert_icon), showAlertIcon)
                 .apply()
             val intent = intent
             val extras = intent.extras
@@ -739,6 +753,13 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
     private inner class UseFeelsLikeSwitchCheckListener : CompoundButton.OnCheckedChangeListener {
         override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
             useFeelsLike = isChecked
+            updateHostView()
+        }
+    }
+
+    private inner class ShowAlertIconSwitchCheckListener : CompoundButton.OnCheckedChangeListener {
+        override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
+            showAlertIcon = isChecked
             updateHostView()
         }
     }

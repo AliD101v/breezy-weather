@@ -48,7 +48,7 @@ class HourlyTrendWidgetConfigActivity : AbstractWidgetConfigActivity() {
                 withDaily = true, // isDaylight
                 withHourly = true,
                 withMinutely = false,
-                withAlerts = false,
+                withAlerts = true,
                 withNormals = true // Threshold lines
             )
         )
@@ -68,6 +68,7 @@ class HourlyTrendWidgetConfigActivity : AbstractWidgetConfigActivity() {
         mCardStyleContainer?.visibility = View.VISIBLE
         mCardAlphaContainer?.visibility = View.VISIBLE
         mUseFeelsLikeContainer?.visibility = View.VISIBLE
+        mShowAlertIconContainer?.visibility = View.VISIBLE
     }
 
     override fun updateWidgetView() {
@@ -82,7 +83,8 @@ class HourlyTrendWidgetConfigActivity : AbstractWidgetConfigActivity() {
                 resources.displayMetrics.widthPixels,
                 this.cardStyleValueNow,
                 cardAlpha,
-                useFeelsLike
+                useFeelsLike,
+                showAlertIcon
             )
         }
 

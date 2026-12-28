@@ -85,7 +85,8 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                 context.getTabletListAdaptiveWidth(context.resources.displayMetrics.widthPixels),
                 config.cardStyle,
                 config.cardAlpha,
-                config.useFeelsLike
+                config.useFeelsLike,
+                config.showAlertIcon
             )
         )
     }
@@ -264,6 +265,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         cardStyle: String?,
         cardAlpha: Int,
         useFeelsLike: Boolean,
+        showAlertIcon: Boolean,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_remote)
         val color = WidgetColor(
@@ -299,6 +301,10 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         val canvas = Canvas(cache)
         drawableView.draw(canvas)
         views.setImageViewBitmap(R.id.widget_remote_drawable, cache)
+        views.setAlertIcon(
+            R.id.widget_remote_alert,
+            if (showAlertIcon) location.weather?.currentAlertList?.toAlertIconLevel() else null
+        )
         views.setViewVisibility(R.id.widget_remote_progress, View.GONE)
         views.setImageViewResource(R.id.widget_remote_card, getCardBackgroundId(color))
         views.setInt(R.id.widget_remote_card, "setImageAlpha", (cardAlpha / 100.0 * 255).toInt())

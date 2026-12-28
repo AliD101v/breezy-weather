@@ -39,6 +39,8 @@ import org.breezyweather.domain.weather.model.getTrendFeelsLikeTemperature
 import org.breezyweather.domain.weather.model.getTrendTemperature
 import org.breezyweather.remoteviews.Notifications
 import org.breezyweather.remoteviews.presenters.AbstractRemoteViewsPresenter
+import org.breezyweather.remoteviews.presenters.setAlertIcon
+import org.breezyweather.remoteviews.presenters.toAlertIconLevel
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.ResourcesProviderFactory
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
@@ -195,6 +197,14 @@ object MultiCityWidgetNotificationIMP : AbstractRemoteViewsPresenter() {
                 )
             }
             setTextViewText(R.id.notification_base_time, timeStr.toString())
+            setAlertIcon(
+                R.id.notification_base_alert,
+                if (SettingsManager.getInstance(context).isWidgetNotificationAlertIconEnabled) {
+                    location.weather?.currentAlertList?.toAlertIconLevel()
+                } else {
+                    null
+                }
+            )
         }
 
         return views
