@@ -38,6 +38,20 @@
 
 <h4 align="center">Breezy Weather is a feature-rich free and open source Material 3 Expressive weather app with well-thought-out visualizations, supporting forecast, observations, nowcasting, air quality, pollen, alerts, from more than 50 weather sources.</h4>
 
+> [!NOTE]
+> Some of the work done in this repository was done using AI.
+
+## About this fork
+
+This is an unofficial, modified version of [Breezy Weather](https://github.com/breezy-weather/breezy-weather), not affiliated with or endorsed by the upstream project. It adds what is listed below until upstream offers something equivalent.
+
+Changes compared with upstream:
+
+- **Feels Like in the Hourly trend widget** (Home and Lock Screen): a new “Use feels like temperature” switch in the widget’s settings shows Feels Like instead of actual temperatures, in the chart and its labels. Hours without a Feels Like value fall back to the actual temperature. The temperature normals lines are hidden while the switch is on, because normals are based on actual temperature.
+- **Yellow launcher icon**, to tell this build apart from upstream’s.
+
+The download badges and links in this README are for upstream’s releases, which do not include these changes. To get them, build this fork yourself, for example with `./gradlew assembleBasicDebug`.
+
 <div align="center">
 
 # ⬇️ Download
