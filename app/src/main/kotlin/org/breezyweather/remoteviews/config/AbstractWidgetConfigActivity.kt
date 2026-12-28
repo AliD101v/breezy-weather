@@ -93,6 +93,8 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
     protected var mAlignEndContainer: RelativeLayout? = null
     protected var mUseFeelsLikeContainer: RelativeLayout? = null
     protected var mShowAlertIconContainer: RelativeLayout? = null
+    protected var mShowPrecipitationContainer: RelativeLayout? = null
+    protected var mShowWindContainer: RelativeLayout? = null
     private var mBottomSheetBehavior: BottomSheetBehavior<*>? = null
     private var mBottomSheetScrollView: NestedScrollView? = null
     private var mSubtitleInputLayout: TextInputLayout? = null
@@ -121,6 +123,8 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
     protected var alignEnd = false
     protected var useFeelsLike = false
     protected var showAlertIcon = true
+    protected var showPrecipitation = true
+    protected var showWind = true
     private var mLastBackPressedTime: Long = -1
 
     // Workaround to properly resize layout and keep text input field visible when IME is open
@@ -285,6 +289,8 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
         alignEnd = false
         useFeelsLike = false
         showAlertIcon = true
+        showPrecipitation = true
+        showWind = true
     }
 
     private fun readConfig() {
@@ -304,6 +310,8 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
         alignEnd = config.getBoolean(getString(R.string.key_align_end), alignEnd)
         useFeelsLike = config.getBoolean(getString(R.string.key_use_feels_like), useFeelsLike)
         showAlertIcon = config.getBoolean(getString(R.string.key_show_alert_icon), showAlertIcon)
+        showPrecipitation = config.getBoolean(getString(R.string.key_show_precipitation), showPrecipitation)
+        showWind = config.getBoolean(getString(R.string.key_show_wind), showWind)
     }
 
     @SuppressLint("UseSwitchCompatOrMaterialCode")
@@ -472,6 +480,24 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
             isChecked = showAlertIcon
         }
 
+        mShowPrecipitationContainer =
+            findViewById<RelativeLayout>(R.id.activity_widget_config_showPrecipitationContainer).apply {
+                visibility = View.GONE
+            }
+        findViewById<Switch>(R.id.activity_widget_config_showPrecipitationSwitch).apply {
+            setOnCheckedChangeListener(ShowPrecipitationSwitchCheckListener())
+            isChecked = showPrecipitation
+        }
+
+        mShowWindContainer =
+            findViewById<RelativeLayout>(R.id.activity_widget_config_showWindContainer).apply {
+                visibility = View.GONE
+            }
+        findViewById<Switch>(R.id.activity_widget_config_showWindSwitch).apply {
+            setOnCheckedChangeListener(ShowWindSwitchCheckListener())
+            isChecked = showWind
+        }
+
         val doneButton = findViewById<Button>(R.id.activity_widget_config_doneButton)
         doneButton.setOnClickListener {
             ConfigStore(this, configStoreName!!)
@@ -488,6 +514,8 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
                 .putBoolean(getString(R.string.key_align_end), alignEnd)
                 .putBoolean(getString(R.string.key_use_feels_like), useFeelsLike)
                 .putBoolean(getString(R.string.key_show_alert_icon), showAlertIcon)
+                .putBoolean(getString(R.string.key_show_precipitation), showPrecipitation)
+                .putBoolean(getString(R.string.key_show_wind), showWind)
                 .apply()
             val intent = intent
             val extras = intent.extras
@@ -760,6 +788,20 @@ abstract class AbstractWidgetConfigActivity : BreezyActivity() {
     private inner class ShowAlertIconSwitchCheckListener : CompoundButton.OnCheckedChangeListener {
         override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
             showAlertIcon = isChecked
+            updateHostView()
+        }
+    }
+
+    private inner class ShowPrecipitationSwitchCheckListener : CompoundButton.OnCheckedChangeListener {
+        override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
+            showPrecipitation = isChecked
+            updateHostView()
+        }
+    }
+
+    private inner class ShowWindSwitchCheckListener : CompoundButton.OnCheckedChangeListener {
+        override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
+            showWind = isChecked
             updateHostView()
         }
     }

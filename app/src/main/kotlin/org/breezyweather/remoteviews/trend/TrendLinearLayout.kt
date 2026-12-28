@@ -166,6 +166,7 @@ class TrendLinearLayout @JvmOverloads constructor(
         lowestTemp: Float,
         unit: TemperatureUnit,
         daily: Boolean,
+        extraBottomMargin: Float = 0f,
     ) {
         mHistoryTemps = historyTemps
         mHighestTemp = highestTemp
@@ -177,10 +178,10 @@ class TrendLinearLayout @JvmOverloads constructor(
                 (
                     WidgetItemView.ICON_SIZE_DIP + WidgetItemView.ICON_MARGIN_DIP + WidgetItemView.MARGIN_VERTICAL_DIP
                     ).toFloat()
-            )
+            ) + extraBottomMargin
         } else {
             trendItemHeight = context.dpToPx(WidgetItemView.TREND_VIEW_HEIGHT_DIP_1X.toFloat())
-            bottomMargin = context.dpToPx(WidgetItemView.MARGIN_VERTICAL_DIP.toFloat())
+            bottomMargin = context.dpToPx(WidgetItemView.MARGIN_VERTICAL_DIP.toFloat()) + extraBottomMargin
         }
         invalidate()
     }

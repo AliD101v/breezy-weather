@@ -34,15 +34,21 @@ import breezyweather.domain.location.model.Location
 import org.breezyweather.R
 import org.breezyweather.background.receiver.widget.WidgetTrendHourlyProvider
 import org.breezyweather.common.extensions.formatMeasure
+import org.breezyweather.common.extensions.formatPercent
+import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getCalendarMonth
 import org.breezyweather.common.extensions.getHour
 import org.breezyweather.common.extensions.getTabletListAdaptiveWidth
 import org.breezyweather.common.utils.helpers.AsyncHelper
 import org.breezyweather.domain.location.model.isDaylight
 import org.breezyweather.domain.settings.SettingsManager
+import org.breezyweather.domain.weather.model.getColor
+import org.breezyweather.domain.weather.model.getGustsColor
+import org.breezyweather.domain.weather.model.getHourlyPrecipitationColor
 import org.breezyweather.remoteviews.Widgets
 import org.breezyweather.remoteviews.trend.TrendLinearLayout
 import org.breezyweather.remoteviews.trend.WidgetItemView
+import org.breezyweather.ui.common.widgets.trend.chart.PolylineAndHistogramView
 import org.breezyweather.ui.theme.ThemeManager
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.ResourcesProviderFactory
@@ -86,7 +92,9 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                 config.cardStyle,
                 config.cardAlpha,
                 config.useFeelsLike,
-                config.showAlertIcon
+                config.showAlertIcon,
+                config.showPrecipitation,
+                config.showWind
             )
         )
     }
@@ -98,6 +106,8 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         location: Location?,
         color: WidgetColor,
         useFeelsLike: Boolean,
+        showPrecipitation: Boolean,
+        showWind: Boolean,
     ): View? {
         val weather = location?.weather ?: return null
         val provider = ResourcesProviderFactory.newInstance
@@ -151,6 +161,12 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
             }
         }
 
+        val highestPrecipitation = if (showPrecipitation) {
+            precipitationBarMax(weather.nextHourlyForecast.take(itemCount).map { it.precipitation?.total })
+        } else {
+            null
+        }
+
         val drawableView = LayoutInflater.from(context)
             .inflate(R.layout.widget_trend_hourly, null, false)
         normals?.let {
@@ -168,7 +184,12 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                     highestTemperature,
                     lowestTemperature,
                     temperatureUnit,
-                    false
+                    false,
+                    extraBottomMargin = if (showWind) {
+                        PolylineAndHistogramView.secondaryPillHeight(context).toFloat()
+                    } else {
+                        0f
+                    }
                 )
                 trendParent.setColor(lightTheme)
                 trendParent.setKeyLineVisibility(SettingsManager.getInstance(context).isTrendHorizontalLinesEnabled)
@@ -202,6 +223,19 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                         )
                     )
                 }
+                val barValue = if (showPrecipitation) {
+                    precipitationBarValue(hourly.precipitation?.total)
+                } else {
+                    null
+                }
+                val histogramValueStr = if (showPrecipitation) {
+                    hourly.precipitationProbability?.total
+                        ?.takeIf { it.value > 0 }
+                        ?.formatPercent(context, UnitWidth.NARROW)
+                        ?: if (barValue != null) "" else null
+                } else {
+                    null
+                }
                 widgetItemView.trendItemView.setData(
                     buildTemperatureArrayForItem(temperatures, i),
                     null,
@@ -214,18 +248,37 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                     null,
                     highestTemperature,
                     lowestTemperature,
+                    barValue,
+                    histogramValueStr,
+                    highestPrecipitation,
+                    if (showPrecipitation) 0f else null,
                     null,
-                    null,
-                    null,
-                    null
+                    if (showWind) {
+                        windLabel(hourly.wind?.speed, hourly.wind?.gusts) { it.formatValue(context) } ?: ""
+                    } else {
+                        null
+                    }
                 )
                 widgetItemView.trendItemView.setLineColors(
                     colors[1],
-                    colors[2],
+                    if (showPrecipitation) {
+                        hourly.precipitation?.getHourlyPrecipitationColor(context) ?: colors[2]
+                    } else {
+                        colors[2]
+                    },
                     if (lightTheme) {
                         ColorUtils.setAlphaComponent(Color.BLACK, (255 * 0.05).toInt())
                     } else {
                         ColorUtils.setAlphaComponent(Color.WHITE, (255 * 0.1).toInt())
+                    },
+                    hourly.wind?.let { wind ->
+                        val speed = wind.speed
+                        val gusts = wind.gusts
+                        if (gusts != null && speed != null && gusts > speed) {
+                            wind.getGustsColor(context)
+                        } else {
+                            wind.getColor(context)
+                        }
                     }
                 )
                 widgetItemView.trendItemView.setShadowColors(colors[1], colors[2], lightTheme)
@@ -249,7 +302,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                         (255 * 0.6).toInt()
                     )
                 )
-                widgetItemView.trendItemView.setHistogramAlpha(if (lightTheme) 0.2f else 0.5f)
+                widgetItemView.trendItemView.setHistogramAlpha(if (lightTheme) 1f else 0.5f)
                 widgetItemView.setBottomIconDrawable(null)
                 widgetItemView.setColor(lightTheme)
             }
@@ -266,6 +319,8 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         cardAlpha: Int,
         useFeelsLike: Boolean,
         showAlertIcon: Boolean,
+        showPrecipitation: Boolean,
+        showWind: Boolean,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_remote)
         val color = WidgetColor(
@@ -274,7 +329,14 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
             "auto",
             location?.isDaylight ?: true
         )
-        val drawableView = getDrawableView(context, location, color, useFeelsLike) ?: return views
+        val drawableView = getDrawableView(
+            context,
+            location,
+            color,
+            useFeelsLike,
+            showPrecipitation,
+            showWind
+        ) ?: return views
         if (location == null) return views
 
         val items: Array<WidgetItemView> = arrayOf(

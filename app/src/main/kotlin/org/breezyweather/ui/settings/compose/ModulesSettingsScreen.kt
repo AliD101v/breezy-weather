@@ -379,11 +379,49 @@ fun ModulesSettingsScreen(
                         .isWidgetNotificationAlertIconEnabled,
                     enabled = notificationEnabled &&
                         hasNotificationPermission,
-                    isLast = true,
                     onValueChanged = {
                         SettingsManager
                             .getInstance(context)
                             .isWidgetNotificationAlertIconEnabled = it
+                        updateNotificationIfNecessary(context)
+                    }
+                )
+            }
+            smallSeparatorItem()
+            switchPreferenceItem(R.string.precipitation) { id ->
+                SwitchPreferenceView(
+                    titleId = id,
+                    summaryOnId = R.string.settings_enabled,
+                    summaryOffId = R.string.settings_disabled,
+                    checked = SettingsManager
+                        .getInstance(context)
+                        .isWidgetNotificationPrecipitationEnabled,
+                    enabled = notificationEnabled &&
+                        hasNotificationPermission,
+                    onValueChanged = {
+                        SettingsManager
+                            .getInstance(context)
+                            .isWidgetNotificationPrecipitationEnabled = it
+                        updateNotificationIfNecessary(context)
+                    }
+                )
+            }
+            smallSeparatorItem()
+            switchPreferenceItem(R.string.wind) { id ->
+                SwitchPreferenceView(
+                    titleId = id,
+                    summaryOnId = R.string.settings_enabled,
+                    summaryOffId = R.string.settings_disabled,
+                    checked = SettingsManager
+                        .getInstance(context)
+                        .isWidgetNotificationWindEnabled,
+                    enabled = notificationEnabled &&
+                        hasNotificationPermission,
+                    isLast = true,
+                    onValueChanged = {
+                        SettingsManager
+                            .getInstance(context)
+                            .isWidgetNotificationWindEnabled = it
                         updateNotificationIfNecessary(context)
                     }
                 )

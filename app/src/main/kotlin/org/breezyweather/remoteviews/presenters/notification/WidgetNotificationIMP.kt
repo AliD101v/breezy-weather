@@ -18,6 +18,7 @@ package org.breezyweather.remoteviews.presenters.notification
 
 import android.content.Context
 import android.graphics.drawable.Icon
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -25,6 +26,8 @@ import androidx.core.graphics.drawable.IconCompat
 import breezyweather.domain.location.model.Location
 import org.breezyweather.R
 import org.breezyweather.common.extensions.formatMeasure
+import org.breezyweather.common.extensions.formatPercent
+import org.breezyweather.common.extensions.formatValue
 import org.breezyweather.common.extensions.getFormattedMediumDayAndMonthInAdditionalCalendar
 import org.breezyweather.common.extensions.getHour
 import org.breezyweather.common.extensions.notificationBuilder
@@ -43,8 +46,10 @@ import org.breezyweather.domain.weather.model.getWeek
 import org.breezyweather.domain.weather.model.isToday
 import org.breezyweather.remoteviews.Notifications
 import org.breezyweather.remoteviews.presenters.AbstractRemoteViewsPresenter
+import org.breezyweather.remoteviews.presenters.precipitationLine
 import org.breezyweather.remoteviews.presenters.setAlertIcon
 import org.breezyweather.remoteviews.presenters.toAlertIconLevel
+import org.breezyweather.remoteviews.presenters.windLabel
 import org.breezyweather.ui.theme.resource.ResourceHelper
 import org.breezyweather.ui.theme.resource.ResourcesProviderFactory
 import org.breezyweather.ui.theme.resource.providers.ResourceProvider
@@ -272,6 +277,66 @@ object WidgetNotificationIMP : AbstractRemoteViewsPresenter() {
             Triple(R.id.notification_big_week_3, R.id.notification_big_temp_3, R.id.notification_big_icon_3),
             Triple(R.id.notification_big_week_4, R.id.notification_big_temp_4, R.id.notification_big_icon_4),
             Triple(R.id.notification_big_week_5, R.id.notification_big_temp_5, R.id.notification_big_icon_5)
+        )
+
+        // Precipitation and wind rows, only shown for the hourly style
+        val settings = SettingsManager.getInstance(context)
+        val precipitationIds = arrayOf(
+            R.id.notification_big_precipitation_1,
+            R.id.notification_big_precipitation_2,
+            R.id.notification_big_precipitation_3,
+            R.id.notification_big_precipitation_4,
+            R.id.notification_big_precipitation_5
+        )
+        val windIds = arrayOf(
+            R.id.notification_big_wind_1,
+            R.id.notification_big_wind_2,
+            R.id.notification_big_wind_3,
+            R.id.notification_big_wind_4,
+            R.id.notification_big_wind_5
+        )
+        val precipitationTexts = mutableListOf<String>()
+        val windTexts = mutableListOf<String>()
+        if (!daily) {
+            repeat(5) { i ->
+                val hourly = weather.nextHourlyForecast.getOrNull(i)
+                val chance = hourly?.precipitationProbability?.total
+                    ?.takeIf { it.value > 0 }
+                    ?.formatPercent(context, UnitWidth.NARROW)
+                val amount = hourly?.precipitation?.total
+                    ?.takeIf { it.value > 0 }
+                    ?.formatMeasure(context, unitWidth = UnitWidth.NARROW)
+                precipitationTexts.add(precipitationLine(chance, amount))
+                windTexts.add(windLabel(hourly?.wind?.speed, hourly?.wind?.gusts) { it.formatValue(context) } ?: "")
+            }
+        }
+        precipitationIds.forEachIndexed { i, id ->
+            views.setTextViewText(id, precipitationTexts.getOrNull(i) ?: "")
+        }
+        windIds.forEachIndexed { i, id ->
+            views.setTextViewText(id, windTexts.getOrNull(i) ?: "")
+        }
+        views.setViewVisibility(
+            R.id.notification_big_precipitation_row,
+            if (!daily &&
+                settings.isWidgetNotificationPrecipitationEnabled &&
+                precipitationTexts.any { it.isNotEmpty() }
+            ) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
+        )
+        views.setViewVisibility(
+            R.id.notification_big_wind_row,
+            if (!daily &&
+                settings.isWidgetNotificationWindEnabled &&
+                windTexts.any { it.isNotEmpty() }
+            ) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
         )
 
         if (daily) {

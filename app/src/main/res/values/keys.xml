@@ -25,4 +25,6 @@
     <string name="key_align_end" translatable="false">align_end</string>
     <string name="key_use_feels_like" translatable="false">use_feels_like</string>
     <string name="key_show_alert_icon" translatable="false">show_alert_icon</string>
+    <string name="key_show_precipitation" translatable="false">show_precipitation</string>
+    <string name="key_show_wind" translatable="false">show_wind</string>
 </resources>

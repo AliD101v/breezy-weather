@@ -468,6 +468,20 @@ class SettingsManager private constructor(
         }
         get() = config.getBoolean("notification_widget_alert_icon", true)
 
+    var isWidgetNotificationPrecipitationEnabled: Boolean
+        set(value) {
+            config.edit().putBoolean("notification_widget_precipitation", value).apply()
+            notifySettingsChanged()
+        }
+        get() = config.getBoolean("notification_widget_precipitation", true)
+
+    var isWidgetNotificationWindEnabled: Boolean
+        set(value) {
+            config.edit().putBoolean("notification_widget_wind", value).apply()
+            notifySettingsChanged()
+        }
+        get() = config.getBoolean("notification_widget_wind", true)
+
     var useNumberFormatter: Boolean
         set(value) {
             config.edit().putBoolean("use_number_formatter", value).apply()

@@ -74,6 +74,8 @@ abstract class AbstractRemoteViewsPresenter {
         var alignEnd = false
         var useFeelsLike = false
         var showAlertIcon = true
+        var showPrecipitation = true
+        var showWind = true
     }
 
     class WidgetColor(val context: Context, cardStyle: String, textColor: String, dayTime: Boolean) {
@@ -187,6 +189,14 @@ abstract class AbstractRemoteViewsPresenter {
             )
             widgetConfig.showAlertIcon = configStore.getBoolean(
                 context.getString(R.string.key_show_alert_icon),
+                true
+            )
+            widgetConfig.showPrecipitation = configStore.getBoolean(
+                context.getString(R.string.key_show_precipitation),
+                true
+            )
+            widgetConfig.showWind = configStore.getBoolean(
+                context.getString(R.string.key_show_wind),
                 true
             )
             return widgetConfig

@@ -122,7 +122,7 @@ class WidgetItemView @JvmOverloads constructor(
             context.dpToPx(TREND_VIEW_HEIGHT_DIP_1X.toFloat()).toInt()
         } else {
             context.dpToPx(TREND_VIEW_HEIGHT_DIP_2X.toFloat()).toInt()
-        }
+        } + trendItemView.secondaryPillHeight
         trendItemView.measure(
             MeasureSpec.makeMeasureSpec(mWidth.toInt(), MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec(trendViewHeight, MeasureSpec.EXACTLY)

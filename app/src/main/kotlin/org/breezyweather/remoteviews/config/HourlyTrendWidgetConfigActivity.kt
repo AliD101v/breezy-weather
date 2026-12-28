@@ -69,6 +69,8 @@ class HourlyTrendWidgetConfigActivity : AbstractWidgetConfigActivity() {
         mCardAlphaContainer?.visibility = View.VISIBLE
         mUseFeelsLikeContainer?.visibility = View.VISIBLE
         mShowAlertIconContainer?.visibility = View.VISIBLE
+        mShowPrecipitationContainer?.visibility = View.VISIBLE
+        mShowWindContainer?.visibility = View.VISIBLE
     }
 
     override fun updateWidgetView() {
@@ -84,7 +86,9 @@ class HourlyTrendWidgetConfigActivity : AbstractWidgetConfigActivity() {
                 this.cardStyleValueNow,
                 cardAlpha,
                 useFeelsLike,
-                showAlertIcon
+                showAlertIcon,
+                showPrecipitation,
+                showWind
             )
         }
 

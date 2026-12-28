@@ -202,4 +202,142 @@
 
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/notification_big_precipitation_row"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/notification_big_precipitation_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="40% 1.2mm" />
+
+        <TextView
+            android:id="@+id/notification_big_precipitation_2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="40% 1.2mm" />
+
+        <TextView
+            android:id="@+id/notification_big_precipitation_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="40% 1.2mm" />
+
+        <TextView
+            android:id="@+id/notification_big_precipitation_4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="40% 1.2mm" />
+
+        <TextView
+            android:id="@+id/notification_big_precipitation_5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="40% 1.2mm" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/notification_big_wind_row"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/notification_big_wind_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="5/10" />
+
+        <TextView
+            android:id="@+id/notification_big_wind_2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="5/10" />
+
+        <TextView
+            android:id="@+id/notification_big_wind_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="5/10" />
+
+        <TextView
+            android:id="@+id/notification_big_wind_4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="5/10" />
+
+        <TextView
+            android:id="@+id/notification_big_wind_5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            style="@style/notification_content_text"
+            tools:text="5/10" />
+
+    </LinearLayout>
+
 </LinearLayout>

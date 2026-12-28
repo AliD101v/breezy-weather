@@ -100,6 +100,16 @@ class PolylineAndHistogramView @JvmOverloads constructor(
             }
         ).times(getContext().fontScaleToApply).toInt()
 
+    /**
+     * Height added to [marginBottom] by the secondary histogram pill, if any.
+     */
+    val secondaryPillHeight: Int
+        get() = if (mSecondaryHistogramValueStr != null) {
+            secondaryPillHeight(getContext())
+        } else {
+            0
+        }
+
     init {
         setTextColors(Color.BLACK, Color.DKGRAY, Color.GRAY)
         setHistogramAlpha(0.33f)
@@ -144,6 +154,8 @@ class PolylineAndHistogramView @JvmOverloads constructor(
             mLowestHistogramValue != null
         ) {
             drawHistogram(canvas)
+        } else if (mHistogramValue == null && !mHistogramValueStr.isNullOrEmpty()) {
+            drawHistogramText(canvas)
         }
         if (mHighestPolylineValue != null && mLowestPolylineValue != null) {
             if (mHighPolylineValues != null && mHighPolylineValueStr != null) {
@@ -405,7 +417,13 @@ class PolylineAndHistogramView @JvmOverloads constructor(
             mHistogramWidth.toFloat(),
             mPaint
         )
+        mPaint.alpha = 255
+        drawHistogramText(canvas)
+    }
+
+    private fun drawHistogramText(canvas: Canvas) {
         mPaint.apply {
+            shader = null
             color = mHistogramTextColor
             alpha = 255
             textAlign = Paint.Align.CENTER
@@ -619,6 +637,13 @@ class PolylineAndHistogramView @JvmOverloads constructor(
     }
 
     companion object {
+        /**
+         * Height the secondary histogram pill adds to the bottom margin.
+         */
+        fun secondaryPillHeight(context: Context): Int = context.dpToPx(
+            SECONDARY_HISTOGRAM_PILL_RESERVED_SPACE_DIP
+        ).times(context.fontScaleToApply).toInt()
+
         private const val MARGIN_TOP_DIP = 24f
         private const val MARGIN_TOP_COMPACT_DIP = 12f
         private const val MARGIN_BOTTOM_DIP = 36f
