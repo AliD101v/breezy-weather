@@ -23,4 +23,5 @@
     <!-- Alternate calendar, keep the old name for compatibility reasons -->
     <string name="key_hide_alternate_calendar" translatable="false">hide_lunar</string>
     <string name="key_align_end" translatable="false">align_end</string>
+    <string name="key_use_feels_like" translatable="false">use_feels_like</string>
 </resources>

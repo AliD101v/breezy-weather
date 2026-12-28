@@ -308,6 +308,31 @@
                 </RelativeLayout>
 
                 <RelativeLayout
+                    android:id="@+id/activity_widget_config_useFeelsLikeContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/activity_widget_config_useFeelsLikeTitle"
+                        android:layout_centerVertical="true"
+                        android:layout_margin="@dimen/normal_margin"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@+id/activity_widget_config_useFeelsLikeSwitch"
+                        android:text="@string/settings_modules_notification_feels_like_switch"
+                        style="@style/content_text" />
+
+                    <Switch
+                        android:id="@+id/activity_widget_config_useFeelsLikeSwitch"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/normal_margin"
+                        style="@style/my_switch"
+                        tools:ignore="RtlHardcoded,UseSwitchCompatOrMaterialXml" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" >
 

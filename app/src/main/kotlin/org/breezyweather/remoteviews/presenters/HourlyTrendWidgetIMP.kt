@@ -84,7 +84,8 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                 location,
                 context.getTabletListAdaptiveWidth(context.resources.displayMetrics.widthPixels),
                 config.cardStyle,
-                config.cardAlpha
+                config.cardAlpha,
+                config.useFeelsLike
             )
         )
     }
@@ -95,6 +96,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         context: Context,
         location: Location?,
         color: WidgetColor,
+        useFeelsLike: Boolean,
     ): View? {
         val weather = location?.weather ?: return null
         val provider = ResourcesProviderFactory.newInstance
@@ -111,8 +113,8 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         run {
             var i = 0
             while (i < temperatures.size) {
-                temperatures[i] = weather.nextHourlyForecast.getOrNull(i / 2)?.temperature?.temperature?.value
-                    ?.toFloat()
+                temperatures[i] = weather.nextHourlyForecast.getOrNull(i / 2)?.temperature
+                    ?.toWidgetTemperature(useFeelsLike)?.value?.toFloat()
                 i += 2
             }
         }
@@ -127,12 +129,18 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                 i += 2
             }
         }
-        weather.normals.getOrElse(Date().getCalendarMonth(location)) { null }?.let { normals ->
-            highestTemperature = normals.daytimeTemperature?.value?.toFloat()
-            lowestTemperature = normals.nighttimeTemperature?.value?.toFloat()
+        val normals = if (useFeelsLike) {
+            // Normals are actual temperatures, so they are ignored when feels like is used
+            null
+        } else {
+            weather.normals.getOrElse(Date().getCalendarMonth(location)) { null }
+        }
+        normals?.let {
+            highestTemperature = it.daytimeTemperature?.value?.toFloat()
+            lowestTemperature = it.nighttimeTemperature?.value?.toFloat()
         }
         for (i in 0 until itemCount) {
-            weather.nextHourlyForecast[i].temperature?.temperature?.value?.let {
+            weather.nextHourlyForecast[i].temperature?.toWidgetTemperature(useFeelsLike)?.value?.let {
                 if (highestTemperature == null || it > highestTemperature) {
                     highestTemperature = it.toFloat()
                 }
@@ -144,17 +152,17 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
 
         val drawableView = LayoutInflater.from(context)
             .inflate(R.layout.widget_trend_hourly, null, false)
-        weather.normals.getOrElse(Date().getCalendarMonth(location)) { null }?.let { normals ->
-            if (normals.daytimeTemperature != null &&
-                normals.nighttimeTemperature != null &&
+        normals?.let {
+            if (it.daytimeTemperature != null &&
+                it.nighttimeTemperature != null &&
                 highestTemperature != null &&
                 lowestTemperature != null
             ) {
                 val trendParent = drawableView.findViewById<TrendLinearLayout>(R.id.widget_trend_hourly)
                 trendParent.setData(
                     arrayOf(
-                        normals.daytimeTemperature!!.value.toFloat(),
-                        normals.nighttimeTemperature!!.value.toFloat()
+                        it.daytimeTemperature!!.value.toFloat(),
+                        it.nighttimeTemperature!!.value.toFloat()
                     ),
                     highestTemperature,
                     lowestTemperature,
@@ -196,7 +204,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
                 widgetItemView.trendItemView.setData(
                     buildTemperatureArrayForItem(temperatures, i),
                     null,
-                    hourly.temperature?.temperature?.formatMeasure(
+                    hourly.temperature?.toWidgetTemperature(useFeelsLike)?.formatMeasure(
                         context,
                         temperatureUnit,
                         valueWidth = UnitWidth.NARROW,
@@ -255,6 +263,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
         width: Int,
         cardStyle: String?,
         cardAlpha: Int,
+        useFeelsLike: Boolean,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_remote)
         val color = WidgetColor(
@@ -263,7 +272,7 @@ object HourlyTrendWidgetIMP : AbstractRemoteViewsPresenter() {
             "auto",
             location?.isDaylight ?: true
         )
-        val drawableView = getDrawableView(context, location, color) ?: return views
+        val drawableView = getDrawableView(context, location, color, useFeelsLike) ?: return views
         if (location == null) return views
 
         val items: Array<WidgetItemView> = arrayOf(
