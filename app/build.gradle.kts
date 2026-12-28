@@ -359,6 +359,7 @@ configure<ApplicationExtension> {
                 res.directories += "src/res_breezy"
             } else {
                 res.directories += "src/res_fork"
+                manifest.srcFile("src/fork/AndroidManifest.xml")
             }
         }
         getByName("freenet") {
@@ -368,6 +369,7 @@ configure<ApplicationExtension> {
                 res.directories += "src/res_breezy"
             } else {
                 res.directories += "src/res_fork"
+                manifest.srcFile("src/fork/AndroidManifest.xml")
             }
         }
     }

@@ -83,6 +83,7 @@ import org.breezyweather.ui.settings.preference.bottomInsetItem
 import org.breezyweather.ui.settings.preference.clickablePreferenceItem
 import org.breezyweather.ui.settings.preference.composables.CalendarPreferenceView
 import org.breezyweather.ui.settings.preference.composables.LanguagePreferenceView
+import org.breezyweather.ui.settings.preference.composables.LauncherIconPreferenceView
 import org.breezyweather.ui.settings.preference.composables.ListPreferenceView
 import org.breezyweather.ui.settings.preference.composables.ListPreferenceViewWithCard
 import org.breezyweather.ui.settings.preference.composables.PreferenceScreen
@@ -307,7 +308,7 @@ fun AppearanceSettingsScreen(
                     summary = ResourcesProviderFactory
                         .getNewInstance(iconProviderState.value)
                         .providerName,
-                    isLast = true
+                    isLast = BuildConfig.IS_BREEZY
                 ) {
                     dialogIconPackOpenState.value = true
                     /*(context as? Activity)?.let { activity ->
@@ -421,6 +422,16 @@ fun AppearanceSettingsScreen(
                     AlertDialogLink(
                         onClose = { dialogLinkOpenState.value = false },
                         linkToOpen = BuildConfig.ICON_PACKS_LINK
+                    )
+                }
+            }
+            // Upstream’s own builds have a single launcher icon
+            if (!BuildConfig.IS_BREEZY) {
+                smallSeparatorItem()
+                clickablePreferenceItem(R.string.settings_appearance_launcher_icon_title) { id ->
+                    LauncherIconPreferenceView(
+                        titleId = id,
+                        isLast = true
                     )
                 }
             }

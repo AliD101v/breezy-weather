@@ -788,6 +788,11 @@
     <string name="settings_appearance_dark_mode_locations_day_night">Follow day/night</string>
     <string name="settings_appearance_dark_mode_locations_dark">Always dark when app is in dark mode</string>
     <string name="settings_appearance_icon_pack_title">Icon pack</string>
+    <string name="settings_appearance_launcher_icon_title">App icon</string>
+    <string name="settings_appearance_launcher_icon_daybreak">Daybreak</string>
+    <string name="settings_appearance_launcher_icon_eclipse">Eclipse</string>
+    <string name="settings_appearance_launcher_icon_sunrise">Sunrise</string>
+    <string name="settings_appearance_launcher_icon_dawn">Before dawn</string>
     <string name="settings_icon_packs_title">Icon packs</string>
     <string name="settings_icon_packs_check_details">Check details</string>
     <string name="settings_icon_packs_weather_adaptive_icon">Weather icon</string>
