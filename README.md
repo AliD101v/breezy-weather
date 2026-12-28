@@ -49,6 +49,7 @@ Changes compared with upstream:
 
 - **Feels Like in the Hourly trend widget** (Home and Lock Screen): a new “Use feels like temperature” switch in the widget’s settings shows Feels Like instead of actual temperatures, in the chart and its labels. Hours without a Feels Like value fall back to the actual temperature. The temperature normals lines are hidden while the switch is on, because normals are based on actual temperature.
 - **Alert warning icon** on the Hourly trend widget and the ongoing notification: while a weather alert or statement is in progress, a yellow, orange or red warning triangle appears in the top left corner (on the weather icon for the “native” notification style). The source’s alert color is used when it is one of those three, otherwise the severity decides. Each has its own switch, on by default.
+- **Precipitation and wind, hour by hour**: each column of the Hourly trend widget gets a precipitation bar (its height is the amount) with the chance underneath, and a pill with the wind speed, or speed/gusts when gusts are higher, colored by strength. The ongoing notification in its “hourly” style gets a line of text for each. All of these have their own switches, on by default.
 - **Yellow launcher icon**, to tell this build apart from upstream’s.
 
 The download badges and links in this README are for upstream’s releases, which do not include these changes. To get them, build this fork yourself, for example with `./gradlew assembleBasicDebug`.
